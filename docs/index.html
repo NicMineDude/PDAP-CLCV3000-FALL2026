@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invisible Boundaries - PDAP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Invisible Boundaries</h1>
+    <p>Wi-Fi signal in MacOdrum Library - CLCV 3000 PDAP, Fall 2026</p>
+    <p>Alexander Janus 101338197  |  Nicholas Tarsia-Plouffe 101338195</p>
+  </header>
+
+  <nav>
+    <a href="#question">Question</a>
+    <a href="#site">The Site</a>
+    <a href="#method">Method</a>
+    <a href="#findings">Findings</a>
+    <a href="#limits">Limits</a>
+  </nav>
+
+  <main>
+
+    <h2 id="question">The Question</h2>
+    <p>
+      How do the boundaries of "good signal" line up with the physical parts of a space,
+      like walls, corners, floors and furniture? And do people actually sit where the
+      signal is good?
+    </p>
+
+    <h2 id="site">The Site</h2>
+    <p>
+      We surveyed the five floors of Carleton's MacOdrum Library. Each floor was split into a
+      front half and a back half, and we put a grid over the floor plans so every reading
+      could be pinned to a square (like ag22 or r19).
+    </p>
+    <table>
+      <tr><td class="label">Dates</td><td>October 13 - November 28, 2026</td></tr>
+      <tr><td class="label">Floors</td><td>5</td></tr>
+      <tr><td class="label">Readings used</td><td>50</td></tr>
+      <tr><td class="label">Days of surveying</td><td>13</td></tr>
+      <tr><td class="label">Most access points in one scan</td><td>274</td></tr>
+    </table>
+
+    <h2 id="method">How We Collected the Data</h2>
+    <p>
+      We wrote a Python script (wifi_tester.py) that runs on a laptop. At each spot it takes
+      about a minute and records:
+    </p>
+    <ul>
+      <li>Signal strength in dBm (from Windows' Wi-Fi info)</li>
+      <li>Download and upload speed using a speed test</li>
+      <li>Ping and packet loss from 30 pings</li>
+      <li>All the access points nearby and how strong each one is</li>
+      <li>The weather and time</li>
+    </ul>
+    <p>
+      We also counted people by hand: how many there were and how many were on laptops,
+      phones or paper. Each visit gets saved as one row in a CSV file, then make_data.py
+      combines the CSVs so this page can make charts from them. More about our choices and
+      problems is in our paradata.md doc.
+    </p>
+
+    <h2 id="findings">What We Found</h2>
+
+    <h3>1. Each floor is its own signal zone</h3>
+    <p>
+      Signal is measured in dBm, and closer to zero is stronger. Floor 5 had the strongest
+      signal on average and Floor 4 (the floor with the most seats) had the weakest.
+    </p>
+    <div class="chart"><canvas id="floorChart"></canvas></div>
+
+    <h3>2. The back half beats the front</h3>
+    <p>
+      On every floor the back half had a stronger signal than the front, by about 7 dBm on
+      average. The walls inside the library seem to be a boundary for the signal and not
+      just for people.
+    </p>
+    <div class="chart"><canvas id="halfChart"></canvas></div>
+
+    <h3>3. Crowds matter more than walls</h3>
+    <p>
+      A strong signal did not mean fast internet. On busy days the library was about half
+      full and downloads were slow. On the last Saturday of November it was almost empty, and
+      speeds were around 4 times faster in the same spots.
+    </p>
+    <div class="chart"><canvas id="busyChart"></canvas></div>
+
+    <h3>4. People don't follow the signal</h3>
+    <p>
+      Each dot is one reading. If people picked seats because of the Wi-Fi, the fuller areas
+      would be on the right side (stronger signal). They aren't, the dots are all over the
+      place. People probably pick seats for other reasons like outlets, windows, friends or quiet.
+    </p>
+    <div class="chart"><canvas id="scatterChart"></canvas></div>
+
+    <h3>5. Laptop users don't crowd into strong signal either</h3>
+    <p>
+      Laptop users need the Wi-Fi the most, so if anyone was going to move towards good signal
+      it would be them. We split our visits into strong signal (-67 dBm or better, the number
+      usually given as good enough for a video call) and weak signal. The share of people on
+      laptops was only a little higher in strong areas, which is a small gap compared to how
+      much it changed from one visit to the next. The weak signal areas were actually fuller.
+    </p>
+    <div class="chart"><canvas id="laptopChart"></canvas></div>
+
+    <h3>6. When people moved furniture, it was to work together</h3>
+    <p>
+      We couldn't follow people as they walked around, so we looked at a trace of movement
+      instead: furniture that had been moved. Something had been moved on
+      <span id="movedVisits"></span> visits and nothing on <span id="stillVisits"></span>.
+      Almost every move was about sitting with other people: tables pushed together, chairs
+      pulled up to another table, couches pushed together. Only once did we see a chair moved
+      to an outlet. Our codes didn't have a "moved for Wi-Fi" option, but nothing in the other
+      codes points that way either.
+    </p>
+    <p>
+      Spots where furniture was moved had a slightly weaker signal on average
+      (<span id="movedSignal"></span> dBm vs <span id="stillSignal"></span> dBm when nothing was
+      moved). So if anything, people rearranged things where the signal was worse. Most of the
+      moved furniture was seen in October and early November though, so this could also just be
+      a change over the term.
+    </p>
+    <div class="chart"><canvas id="furnitureChart"></canvas></div>
+
+    <h3>7. Same spot, two hours later</h3>
+    <p>
+      On November 3 we tested the exact same square on Floor 4 (z22) twice. Between the two
+      readings the area went from 35 people to 147. The signal didn't get worse, it actually went
+      up a little, but the download speed dropped to about a third and the ping went up almost
+      6 times. Same spot, same day, same weather. This is the clearest evidence we have that the
+      number of people, not the walls, decides how fast the Wi-Fi actually feels.
+    </p>
+    <table>
+      <tr><th>Time</th><th>People</th><th>Signal</th><th>Download</th><th>Ping</th></tr>
+      <tr><td class="label">9:41 am</td><td>35</td><td>-55 dBm</td><td>36.3 Mbps</td><td>19.5 ms</td></tr>
+      <tr><td class="label">11:40 am</td><td>147</td><td>-50 dBm</td><td>13.0 Mbps</td><td>112.7 ms</td></tr>
+    </table>
+
+    <h3>8. Does the weather change anything?</h3>
+    <p>
+      Wi-Fi inside a building shouldn't care about the weather, and our signal numbers agree:
+      on weekdays the average signal was within about 4 dBm no matter what it was like outside
+      (we left the Saturday out because it was so empty). Our only rainy day had the slowest
+      downloads and the highest ping, but that's November 3, the same day as the z22 example above,
+      where the speed dropped as people came in while the rain stayed the same. With just one
+      rainy day we can't say rain made any difference. We also checked temperature (0 to 16 °C)
+      and colder days weren't any busier.
+    </p>
+    <table>
+      <tr><th>Weather (weekdays)</th><th>Days</th><th>Readings</th><th>Avg signal</th><th>Median download</th><th>Median ping</th></tr>
+      <tbody id="weatherRows"></tbody>
+    </table>
+
+    <div class="conclusion">
+      <b>Conclusion:</b> The "good signal" boundaries do follow the building, floors and
+      half-floors really are signal zones. But people don't seem to follow those boundaries:
+      laptop users weren't packed into strong signal areas, and when people moved furniture it was
+      to sit together. The boundary people actually notice is made by other people. The same spot
+      got much slower as it filled up, while the weather made no clear difference.
+    </div>
+
+  </main>
+
+  <footer>
+    CLCV 3000 - Carleton University - <a href="https://github.com/AlexanderJanus/Personal-Digital-Archaeology-Project">GitHub repo</a>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

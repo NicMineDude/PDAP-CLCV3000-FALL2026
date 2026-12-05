@@ -1,0 +1,14 @@
+F1 front:240
+F1 back: 135
+
+F2 front:146
+F2 back:222
+
+F3 front:155
+F3 back: 225
+
+F4 front:350
+F4 back:246
+
+F5 front:185
+F5 back:230

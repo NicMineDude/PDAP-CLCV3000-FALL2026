@@ -1,0 +1,50 @@
+SCENARIO CODES
+Enter the number in the CSV column. If more than one happens, list them separated by ";" (e.g. 02;05).
+
+
+Furniture being moved
+01 - Nothing moved
+02 - Tables pushed together
+03 - Couches pushed together
+04 - Chairs pulled up to another table
+05 - Chairs turned to face each other
+06 - Chair moved next to an outlet / wall to charge
+07 - Chair moved next to a window
+08 - Table or chair moved out of the way / into a walkway
+09 - Couch or armchair moved / turned around
+10 - Extra chairs brought in from another area
+11 - Whiteboard or divider moved
+12 - Furniture stacked or put away
+13 - Furniture moved by staff / facilities
+14 - Other (write in Description)
+
+
+Noise level
+01 - Silent
+02 - Only background hum (HVAC, lights, computers)
+03 - Typing and pages turning
+04 - Occasional whispering
+05 - Quiet one-on-one conversations
+06 - Group discussion at one or two tables
+07 - Many groups talking across the area
+08 - Phone call or video call out loud
+09 - Music or video playing out loud
+10 - Laughing / shouting
+11 - Food packaging, chairs scraping, footsteps (people moving around)
+12 - Other (write in Description)
+
+
+Construction/noise
+01 - No construction or outside noise
+02 - Faint construction from elsewhere in the building
+03 - Drilling
+04 - Hammering / banging
+05 - Machinery or power tools
+06 - Workers talking / moving equipment nearby
+07 - Area taped off or closed for work
+08 - Cleaning machines (vacuum, floor polisher)
+09 - Fire alarm or alarm test
+10 - PA / intercom announcements
+11 - Event setup or event happening nearby
+12 - Outdoor noise (traffic, snow removal, landscaping)
+13 - Other (write in Description)
